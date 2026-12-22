@@ -1,0 +1,109 @@
+@font-face{font-family:Lora;src:url(lora.ttf);font-weight:400 700;font-display:swap}
+@font-face{font-family:Lora;src:url(lora-italic.ttf);font-style:italic;font-weight:400 700;font-display:swap}
+@font-face{font-family:Poppins;src:url(poppins.ttf);font-display:swap}
+@font-face{font-family:Poppins;src:url(poppins-bold.ttf);font-weight:700;font-display:swap}
+
+:root{--plum:#6b2d1f;--rose:#a8432f;--coral:#c9702f;--gold:#b8862b;--cream:#fffaf0;--ink:#4a2a17}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);text-align:center;
+  background:linear-gradient(135deg,#f6e7ca,#e6c99a,#f3dfb8,#dcbc8a);background-size:300% 300%;animation:bg 18s ease infinite}
+@keyframes bg{50%{background-position:100% 100%}}
+
+#sky,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{overflow:hidden;z-index:0}
+#confetti{z-index:30}
+#sky span{position:absolute;bottom:-10vh;animation:float linear infinite;opacity:.65}
+@keyframes float{to{transform:translate(4vw,-120vh) rotate(360deg)}}
+
+#stage{position:relative;z-index:1;height:100vh;height:100dvh;overflow-y:auto;display:flex;padding:18px}
+.page{margin:auto;width:min(100%,560px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,20px);animation:in .7s cubic-bezier(.2,.8,.2,1)}
+.page.out{animation:out .4s forwards}
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.96);filter:blur(6px)}}
+@keyframes out{to{opacity:0;transform:translateY(-30px) scale(.97);filter:blur(6px)}}
+
+.card{width:100%;padding:clamp(18px,3.5vh,34px) 22px;border-radius:28px;background:rgba(255,250,240,.55);
+  border:1px solid rgba(184,134,43,.45);box-shadow:0 24px 60px rgba(110,70,25,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,18px)}
+h1,h2{font-family:Lora,Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.6rem,11vw,4.6rem);background:linear-gradient(90deg,#6b2d1f,#b8862b,#a8432f,#6b2d1f);background-size:300%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;padding-bottom:.08em}
+@keyframes shine{to{background-position:300%}}
+h2{font-size:clamp(1.5rem,6.5vw,2.3rem)}
+.tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#8a4b16;font-weight:700}
+.big{font-size:clamp(3rem,9vh,5rem);line-height:1.1;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+
+.btn{font:700 1rem Poppins,system-ui,sans-serif;border:0;border-radius:99px;padding:14px 30px;cursor:pointer;color:#fff;
+  background:linear-gradient(90deg,var(--rose),var(--coral));animation:glow 2s ease-in-out infinite;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.1)}
+.btn:active{transform:scale(.96)}
+.btn.alt{color:var(--ink);background:rgba(255,250,240,.75);border:1px solid var(--gold);animation:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+@keyframes glow{0%,100%{box-shadow:0 0 10px rgba(168,67,47,.4)}50%{box-shadow:0 0 28px rgba(212,160,60,.95)}}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+input{width:100%;max-width:320px;padding:14px 20px;border-radius:99px;border:2px solid transparent;font:1.1rem Poppins,system-ui,sans-serif;text-align:center;color:var(--ink);background:var(--cream);box-shadow:0 0 0 1px var(--gold)}
+input.bad{border-color:#ff2d55;animation:shake .5s}
+input.good{border-color:#2ecc71}
+.shake{animation:shake .6s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.msg{min-height:3em;font-weight:700}
+.tick{width:88px;height:88px;border-radius:50%;background:#2ecc71;display:grid;place-items:center;font-size:3rem;animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+
+.scanner{position:relative;width:min(170px,22vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:4rem}
+.scanner::before,.scanner::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px dashed #8a6a1f;animation:spin 6s linear infinite}
+.scanner::after{inset:16px;border:3px solid transparent;border-top-color:var(--gold);border-bottom-color:var(--rose);animation:spin 1.4s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{width:100%;height:12px;border-radius:9px;background:rgba(110,70,25,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a843,var(--coral),var(--rose));transition:width .5s}
+.log{font-family:ui-monospace,monospace;font-size:.85rem;color:#6b4a1d;min-height:2.8em}
+
+.frame{background:var(--cream);padding:10px 10px 0;border-radius:14px;box-shadow:0 18px 40px rgba(110,70,25,.3);transform:rotate(-2deg);color:var(--ink);transition:transform .3s}
+.frame:hover{transform:rotate(0) scale(1.02)}
+.frame img{display:block;border-radius:8px;max-width:100%}
+.frame figcaption{font:italic 1rem Lora,Georgia,serif;padding:8px 4px}
+.kid img{height:min(40vh,320px);aspect-ratio:1;object-fit:contain}
+.hero img{height:min(52vh,460px);max-width:80vw;object-fit:contain}
+.duo{display:flex;gap:14px;justify-content:center;align-items:center;width:100%}
+.duo .frame{flex:1;min-width:0;max-width:260px}
+.duo .frame+.frame{transform:rotate(3deg)}
+.duo img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#efdcb8}
+
+.envelope{font-size:7rem;background:none;border:0;cursor:pointer;animation:bob 2s ease-in-out infinite}
+.letter{background:var(--cream);color:var(--ink);text-align:left;font:1.02rem/1.75 Lora,Georgia,serif;padding:24px;border-radius:18px;
+  max-height:58vh;max-height:58dvh;overflow-y:auto;box-shadow:0 18px 50px rgba(110,70,25,.3);animation:unfold .9s ease}
+.letter p{margin-bottom:.9em}
+@keyframes unfold{from{opacity:0;transform:perspective(700px) rotateX(-70deg)}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.flip{min-height:min(130px,17vh);border-radius:20px;border:1px solid var(--gold);background:rgba(255,250,240,.6);color:var(--ink);font:700 .92rem Poppins,system-ui,sans-serif;padding:12px;cursor:pointer;transition:transform .25s,background .3s}
+.flip:hover{transform:translateY(-4px)}
+.flip b{display:block;font-size:2.4rem}
+.flip.open{background:var(--cream);color:var(--ink);animation:turn .5s}
+@keyframes turn{from{transform:rotateY(90deg)}}
+
+.cake{position:relative;width:220px;margin-top:30px}
+.candles{display:flex;justify-content:center;gap:22px}
+.candle{width:11px;height:44px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 5px,var(--rose) 5px 10px);position:relative;border:0;cursor:pointer}
+.candle::before{content:"";position:absolute;left:-3px;top:-24px;width:17px;height:24px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff,var(--gold) 45%,#ff6b1a);box-shadow:0 0 22px 6px rgba(255,180,60,.7);animation:flicker .3s infinite alternate}
+.candle::after{content:"";position:absolute;inset:-30px -10px 0}
+.candle.off::before{animation:none;opacity:0;transition:opacity .3s}
+@keyframes flicker{to{transform:scale(.88,1.1) rotate(4deg)}}
+.tier{height:52px;margin:0 auto;border-radius:16px 16px 6px 6px;background:linear-gradient(#fff6f0 0 30%,#e0b36a 30%)}
+.tier.one{width:160px}.tier.two{width:220px;height:62px;background:linear-gradient(#fff6f0 0 28%,#a8603a 28%)}
+.gift{font-size:6rem;background:none;border:0;cursor:pointer;animation:wiggle 1.2s infinite}
+@keyframes wiggle{10%,30%{transform:rotate(-10deg)}20%,40%{transform:rotate(10deg)}50%{transform:none}}
+
+.popup{position:fixed;inset:0;z-index:20;background:rgba(60,35,15,.6);display:grid;place-items:center;padding:20px}
+.popup .card{max-width:380px;background:linear-gradient(160deg,#fff6e3,#e6c99a)}
+
+@media (max-height:600px){.kid img{height:34vh}.hero img{height:44vh}.big{font-size:2.4rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero.last img{height:min(33vh,360px)}
+@media (max-height:700px){.hero.last img{height:27vh}}
+.frame.note{padding-bottom:10px}.kid.note img{height:min(30vh,300px)}
+@media (max-height:700px){.kid.note img{height:23vh}.kid.note~p{font-size:.92rem}}
+.closing{font-size:1.08rem;line-height:1.7}.sign{font:italic 700 1.3rem Lora,Georgia,serif;color:var(--rose)}
