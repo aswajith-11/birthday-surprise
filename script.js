@@ -13,6 +13,11 @@ const CONFIG = {
     "Happy birthday. I love you (don't make me repeat it).",
     "Always yours 🤎"
   ],
+  christmas: [
+    "Yesterday was Christmas, a day that is favourite and special for everyone, with its lights, cakes, gifts and happy faces.",
+    "But for me, the really special day is today, because it's your birthday. 🎂",
+    "Christmas comes to the whole world, but today celebrates someone who means so much to my world: you, my sister. So the lights can stay on a little longer, because my favourite celebration is this one. 🤎"
+  ],
   manglish: "Ee kunju vaavaye kando? Aa nottam kandaal ariyaam, pande valiya gauravakkaari aayirunnu 😄 Ninte kuttikkaalam njan kandittilla, pakshe ippo nee ente swantham sister aanu. Ethra vazhakkittaalum, ethra kaliyaakkiyaalum, njan ninte koode thanne undaakum. Nee eppozhum ingane chirichu santhoshamaayi irikkanam. Happy Birthday, ente sister! 🤎",
   closing: "I hope u liked it! Eniku ithu aakkaan athyavashyam nalla menakked eduthu, but at last it's all worth it, cause it will make my sister's birthday special. 🤎",
   signature: "Made by your brobot 🤖",
@@ -189,12 +194,21 @@ function thenNow() {
 function letter() {
   render(`<h2 id="h">A letter, just for you</h2><button class="envelope" id="env" aria-label="Open the letter">💌</button><p id="hint">Tap the envelope to open it</p>
     <div class="letter" id="l" tabindex="0" hidden>${CONFIG.letter.map(p => `<p>${p}</p>`).join("")}</div>
-    <div id="go" hidden>${nextBtn("One more for you 👶")}</div>`);
+    <div id="go" hidden>${nextBtn("One more for you 🎄")}</div>`);
   $("#env").addEventListener("click", () => {
     $("#env").hidden = $("#hint").hidden = true;
     $("#l").hidden = $("#go").hidden = false; burst(70);
   });
   onNext();
+}
+
+function christmas() {
+  render(`<div class="card xmas"><div class="big">🎄</div><h2>My favourite day</h2>
+    <div class="duo">
+    <figure class="frame"><img src="${CONFIG.photoChild}" alt="Childhood photo of Prarthana"></figure>
+    <figure class="frame"><img src="${CONFIG.photoNow}" alt="Prarthana today"></figure></div>
+    ${CONFIG.christmas.map(p => `<p>${p}</p>`).join("")}${nextBtn("One more 👶")}</div>`);
+  onNext(); burst(90);
 }
 
 function babyNote() {
@@ -249,5 +263,5 @@ function theEnd() {
   $("#again").addEventListener("click", () => { current = -1; noCount = 0; next(); });
 }
 
-const pages = [welcome, realSister, nameCheck, twoStep, childPhoto, message, thenNow, letter, babyNote, wishes, cake, finale, theEnd];
+const pages = [welcome, realSister, nameCheck, twoStep, childPhoto, message, thenNow, letter, christmas, babyNote, wishes, cake, finale, theEnd];
 pages[0]();
