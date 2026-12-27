@@ -1,6 +1,7 @@
 /* ===== EDIT YOUR WORDS HERE ===== */
 const CONFIG = {
-  validNames: ["Prarthana", "prarthana", "PRARTHANA"],
+  validNames: ["Prarthana", "prarthana", "PRARTHANA",
+    "captincool", "captaincool", "captain cool", "Captaincool", "Captain cool", "Captain Cool", "CAPTAINCOOL", "CAPTAIN COOL"],
   photoNow: "current.jpg",
   photoChild: "childhood.jpg",
   letter: [
