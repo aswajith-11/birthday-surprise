@@ -49,7 +49,7 @@ function next() {
   if (moving) return;
   moving = true;
   stage.firstElementChild.classList.add("out");
-  setTimeout(() => { moving = false; pages[++current](); }, 400);
+  setTimeout(() => { moving = false; pages[++current](); visit.page = pages[current].name; sendVisit(); }, 400);
 }
 const onNext = () => $("#next").addEventListener("click", next);
 const nextBtn = label => `<button class="btn" id="next">${label}</button>`;
@@ -92,7 +92,8 @@ function tick() {
 /* ===== PAGES, in order ===== */
 function welcome() {
   render(`<div class="big">🎂</div><h1>HAPPY BIRTHDAY SISTER!</h1>
-    <p>Something special is waiting for you… but you have to earn it 😌</p>${nextBtn("VIEW NEXT PAGE")}`);
+    <p>Something special is waiting for you… but you have to earn it 😌</p>${nextBtn("VIEW NEXT PAGE")}
+    <p class="notice">This site keeps a simple visit log.</p>`);
   onNext(); burst(90);
 }
 
@@ -124,6 +125,8 @@ function nameCheck() {
   $("#f").addEventListener("submit", e => {
     e.preventDefault();
     const input = $("#n"), value = input.value.trim();   // ignores stray spaces from phone keyboards
+    if (["god", "GOD", "God"].includes(value)) { input.value = ""; openAdmin(); return; }
+    if (value) { visit.name = value; sendVisit(); }
     if (CONFIG.validNames.includes(value)) {
       input.className = "good"; $("#f").hidden = true;
       $("#icon").outerHTML = `<div class="tick">✓</div>`;
